@@ -1,21 +1,41 @@
+import os
+from dotenv import load_dotenv
+import psycopg
+from psycopg.rows import dict_row
+
+load_dotenv()
+db_url = os.getenv("DATABASE_URL")
 
 
-list_of_spots = []
+
+
 
 
 
 def add_spot(spot, rating, comment):
-    spot_w_rating = {}
+    
+
+
+   
     spot_name = spot.strip()
     if len(spot_name) == 0:
         raise ValueError
     if rating < 1 or rating > 5:
         raise ValueError
-    
 
-    spot_w_rating = {"spot" : spot.strip(), "rating" : rating, "comment" : comment}
-    list_of_spots.append(spot_w_rating)
+    with psycopg.connect(db_url) as conn:
+        conn.execute( """INSERT INTO spots(spot, rating, comment) VALUES(%s, %s, %s)""", (spot_name, rating, comment))
+        
+
+
+
+
+
+   
 
 def get_spots():
-    return list_of_spots
+    with psycopg.connect(db_url, row_factory=dict_row) as conn:
+        result = conn.execute("""SELECT spot, rating, comment FROM spots""")
+    
+        return result.fetchall()
     
