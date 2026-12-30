@@ -25,12 +25,6 @@ def askingQs():
     add_spot(spot, rating, comment)
     
 
-    
-    
-
-
-
-
 def add_menu():
     while True:
 
