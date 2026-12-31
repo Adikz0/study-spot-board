@@ -13,6 +13,20 @@
 
     </h1>
 
+    <form action="/add" method="post">
+        <label for="spot">Enter your spot: </label>
+        <input type="text" name="spot" id="spot" required/>
+
+        <label for="rating" >Enter your rating: </label>
+        <input type="number" min=1 max=5 name="rating" id="rating" required/>
+
+        <label for="comment">Enter your comments, if any: </label>
+        <input type="text" name="comment" id="comment"/>
+
+        <button type="submit">Add spot</button>
+    </form>
+
+
     <ul>
         {%for dict in spots%} 
         <li> spot: {{dict['spot']}}, rating: {{dict['rating']}}, comments: {{dict['comment']}}</li> 
