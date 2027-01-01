@@ -1,7 +1,7 @@
 # UMass Study spot board
 
-My project allows users to add study spots around the UMass Amherst campus, rate them from 1-5 and leave an optional comment.
-I built this mainly to understand Flask and PostgreSQL better, and how everything fits together to give the user a finished product.
+- My project allows users to add study spots around the UMass Amherst campus, rate them from 1-5 and leave an optional comment.
+- I built this mainly to understand Flask and PostgreSQL better, and how everything fits together to give the user a finished product.
 
 
 ## Tech stack
@@ -26,5 +26,6 @@ To run a test : pytest [filename]
 
 ## Future plans
 User accounts, being able to edit and delete your entries
-Sorting the list by rating
-Fixing duplicate rows in the main application, along with testing
+
+- Sorting the list by rating
+- Fixing duplicate rows in the main application, along with testing
